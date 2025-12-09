@@ -1,0 +1,37 @@
+{
+  "name": "sql-playground-infra",
+  "version": "1.0.0",
+  "description": "Infrastructure as code for SQL Playground (Docker Compose + Terraform)",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "docker:up": "docker-compose up",
+    "docker:down": "docker-compose down",
+    "docker:clean": "docker-compose down -v",
+    "docker:logs": "docker-compose logs -f",
+    "terraform:init": "cd terraform/aws && terraform init",
+    "terraform:plan": "cd terraform/aws && terraform plan",
+    "terraform:apply": "cd terraform/aws && terraform apply",
+    "terraform:destroy": "cd terraform/aws && terraform destroy"
+  },
+  "keywords": [
+    "sql",
+    "playground",
+    "infrastructure",
+    "docker",
+    "terraform",
+    "devops"
+  ],
+  "author": "SQL Playground Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/sql-playground.git",
+    "directory": "sql-playground-infra"
+  },
+  "devDependencies": {
+    "docker-compose": "^1.29.2"
+  }
+}
