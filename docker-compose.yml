@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -30,43 +28,45 @@ services:
       timeout: 5s
       retries: 5
 
-  api:
-    build:
-      context: ../sql-playground-api
-      dockerfile: Dockerfile
-    container_name: sql-playground-api
-    environment:
-      NODE_ENV: production
-      PORT: 3000
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/sql_playground
-      REDIS_URL: redis://redis:6379
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-sk-test}
-      LOG_LEVEL: info
-      LLM_PROVIDER: ${LLM_PROVIDER:-stub}
-    ports:
-      - '3000:3000'
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    healthcheck:
-      test: ['CMD', 'curl', '-f', 'http://localhost:3000/health']
-      interval: 30s
-      timeout: 10s
-      retries: 3
+  # API service commented out until packages are published to npm
+  # Uncomment after publishing @sql-playground/engine package
+  # api:
+  #   build:
+  #     context: ../sql-playground-api
+  #     dockerfile: Dockerfile
+  #   container_name: sql-playground-api
+  #   environment:
+  #     NODE_ENV: production
+  #     PORT: 3000
+  #     DATABASE_URL: postgresql://postgres:postgres@postgres:5432/sql_playground
+  #     REDIS_URL: redis://redis:6379
+  #     OPENAI_API_KEY: ${OPENAI_API_KEY:-sk-test}
+  #     LOG_LEVEL: info
+  #     LLM_PROVIDER: ${LLM_PROVIDER:-stub}
+  #   ports:
+  #     - '3000:3000'
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_healthy
+  #   healthcheck:
+  #     test: ['CMD', 'curl', '-f', 'http://localhost:3000/health']
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
 
-  web:
-    build:
-      context: ../sql-playground-web
-      dockerfile: Dockerfile
-    container_name: sql-playground-web
-    environment:
-      VITE_API_URL: http://api:3000
-    ports:
-      - '5173:5173'
-    depends_on:
-      - api
+  # web:
+  #   build:
+  #     context: ../sql-playground-web
+  #     dockerfile: Dockerfile
+  #   container_name: sql-playground-web
+  #   environment:
+  #     VITE_API_URL: http://api:3000
+  #   ports:
+  #     - '5173:5173'
+  #   depends_on:
+  #     - api
 
 volumes:
   postgres_data:
